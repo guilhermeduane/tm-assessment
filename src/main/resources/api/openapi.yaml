@@ -1,0 +1,113 @@
+openapi: 3.0.3
+info:
+  title: TM Assessment API
+  version: 1.0.0
+paths:
+  /countries:
+    get:
+      tags:
+        - Countries
+      summary: Get all countries
+      operationId: getAllCountries
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CountryDTO'
+  /countries/{countryId}/cities:
+    get:
+      tags:
+        - Countries
+      summary: Get cities by country with pagination
+      operationId: getCitiesByCountry
+      parameters:
+        - name: countryId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CityPagedResponse'
+  /cities/{cityId}:
+    get:
+      tags:
+        - Cities
+      summary: Get city details by ID
+      operationId: getCityById
+      parameters:
+        - name: cityId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CityDTO'
+        '404':
+          description: Not Found
+components:
+  schemas:
+    CountryDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+    CityDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        population:
+          type: integer
+          format: int64
+        description:
+          type: string
+        countryId:
+          type: integer
+          format: int64
+    CityPagedResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/CityDTO'
+        totalPages:
+          type: integer
+        totalElements:
+          type: integer
+        size:
+          type: integer
+        number:
+          type: integer
