@@ -48,6 +48,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CityPagedResponse'
+        '404':
+          description: Country Not Found
   /cities/{cityId}:
     get:
       tags:

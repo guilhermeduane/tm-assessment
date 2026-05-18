@@ -42,6 +42,13 @@ public class CountryService {
 
     @Transactional(readOnly = true)
     public CityPagedResponse getCitiesByCountry(Long countryId, Integer page, Integer size) {
+
+        if (!countryRepository.existsById(countryId)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.NOT_FOUND, "Country not found"
+            );
+        }
+
         int currentPage = (page != null) ? page : 0;
         int currentSize = (size != null) ? size : 10;
 
