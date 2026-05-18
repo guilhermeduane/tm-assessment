@@ -11,9 +11,7 @@ The application will be available after the containers are fully initialized.
 
 After the application is running, access the Swagger UI at:
 
-```text
 http://localhost:8080/swagger-ui.html
-```
 
 ---
 
